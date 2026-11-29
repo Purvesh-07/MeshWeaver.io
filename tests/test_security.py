@@ -5,13 +5,8 @@ def test_replay_guard():
 
     guard = ReplayGuard()
 
-    assert guard.allow(
-        "abc"
-    )
-
-    assert not guard.allow(
-        "abc"
-    )
+    assert guard.allow("msg1") is True
+    assert guard.allow("msg1") is False
 
 from meshweaver.security import RateLimiter
 
