@@ -57,6 +57,9 @@ class RateLimiter:
         self.period = period
         self.events = {}
 
+        self.allowed_requests = 0
+        self.blocked_requests = 0
+
     def allow(self, source):
         now = time.time()
 
@@ -69,10 +72,29 @@ class RateLimiter:
         ]
 
         if len(history) >= self.limit:
+            self.blocked_requests += 1
             return False
 
         history.append(now)
+        self.allowed_requests += 1
         return True
+
+    def statistics(self):
+        return {
+            "tracked_sources": len(self.events),
+            "allowed_requests": self.allowed_requests,
+            "blocked_requests": self.blocked_requests,
+        }
+
+    def get_source_stats(self, source):
+        history = self.events.get(source, [])
+
+        return {
+            "source": source,
+            "requests": len(history),
+            "limit": self.limit,
+            "period": self.period,
+        }
 
 
 def create_server_context():
@@ -101,3 +123,4 @@ def create_client_context():
     ctx.verify_mode = ssl.CERT_NONE
 
     return ctx
+        

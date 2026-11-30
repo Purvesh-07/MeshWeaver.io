@@ -47,3 +47,15 @@ def test_tls_contexts():
         create_client_context()
         is not None
     )
+
+def test_rate_limiter_statistics():
+    limiter = RateLimiter(limit=2, period=60)
+
+    limiter.allow("user1")
+    limiter.allow("user1")
+    limiter.allow("user1")
+
+    stats = limiter.statistics()
+
+    assert stats["allowed_requests"] == 2
+    assert stats["blocked_requests"] == 1
