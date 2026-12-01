@@ -1,5 +1,7 @@
-import time
 import ssl
+import time
+
+TLS_MIN_VERSION = ssl.TLSVersion.TLSv1_2
 
 
 class ReplayGuard:
@@ -15,10 +17,6 @@ class ReplayGuard:
         self.replay_attempts = 0
 
     def allow(self, message_id):
-        """
-        Returns True if message is allowed.
-        Returns False if message is a replay.
-        """
         self.total_messages += 1
 
         now = time.time()
@@ -105,6 +103,14 @@ def create_server_context():
         ssl.Purpose.CLIENT_AUTH
     )
 
+    ctx.minimum_version = TLS_MIN_VERSION
+
+    try:
+        ctx.options |= ssl.OP_NO_SSLv2
+        ctx.options |= ssl.OP_NO_SSLv3
+    except AttributeError:
+        pass
+
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
 
@@ -119,8 +125,23 @@ def create_client_context():
         ssl.Purpose.SERVER_AUTH
     )
 
+    ctx.minimum_version = TLS_MIN_VERSION
+
+    try:
+        ctx.options |= ssl.OP_NO_SSLv2
+        ctx.options |= ssl.OP_NO_SSLv3
+    except AttributeError:
+        pass
+
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
 
     return ctx
-        
+
+
+def tls_info():
+    return {
+        "minimum_tls_version": str(TLS_MIN_VERSION),
+        "hostname_check": False,
+        "certificate_validation": False,
+    }
