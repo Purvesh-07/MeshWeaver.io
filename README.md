@@ -2,15 +2,16 @@
 
 Zero-Dependency P2P Async Task Broker
 
-Features
+## Features
 
-- UDP peer discovery
+- UDP Peer Discovery
 - Kademlia DHT
-- Gossip metrics
-- Remote task execution
-- Failure recovery
-- Replay protection
-- CLI
+- Gossip Metrics
+- Remote Task Execution
+- Failure Recovery
+- Replay Protection
+- TLS Security
+- CLI Commands
 - Dashboard
 
 Examples

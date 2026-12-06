@@ -1,5 +1,33 @@
 # MeshWeaver Architecture
 
+MeshWeaver is a decentralized task broker.
+
+Components:
+
+1. UDP Peer Discovery
+2. Kademlia DHT
+3. Gossip Metrics
+4. Remote Task Execution
+5. Failure Recovery
+6. Replay Protection
+7. CLI Interface
+8. Dashboard
+
+Task Flow:
+
+Client
+ ↓
+CLI
+ ↓
+Task Router
+ ↓
+Selected Peer
+ ↓
+Result Returned
+
+
+# MeshWeaver Architecture
+
 Layers
 
 - CLI / Dashboard
